@@ -58,7 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             const CircleAvatar(
               radius: 48,
-              backgroundImage: NetworkImage('https://picsum.photos/200'),
+              child: Icon(Icons.person, size: 48),
             ),
             const SizedBox(height: 12),
             if (_editing) ...[
