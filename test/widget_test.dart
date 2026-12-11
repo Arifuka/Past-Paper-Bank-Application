@@ -5,11 +5,20 @@ import 'package:campus_buddy_kict/main.dart';
 import 'package:campus_buddy_kict/screen/about_screen.dart';
 
 void main() {
-  testWidgets('Profile screen loads', (WidgetTester tester) async {
+  testWidgets('App opens on Papers and switches to About', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const CampusBuddyKictApp());
 
-    expect(find.text('My Profile'), findsOneWidget);
-    expect(find.text('Guest Student'), findsOneWidget);
+    expect(find.text('Your papers will appear here.'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
+    expect(find.text('Version 1.0.0'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.menu_book_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Your papers will appear here.'), findsOneWidget);
   });
 
   testWidgets('About screen shows project and developer details', (
