@@ -8,7 +8,7 @@ class EmptyState extends StatelessWidget {
     this.icon = Icons.search,
     this.actionLabel,
     this.onAction,
-  }) : assert((actionLabel == null) == (onAction == null));
+  });
 
   final String title;
   final String message;
