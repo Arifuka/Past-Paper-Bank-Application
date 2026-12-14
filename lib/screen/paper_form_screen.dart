@@ -74,7 +74,10 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF3F6F7),
       appBar: AppBar(
+        backgroundColor: const Color(0xFF0D7D75),
+        foregroundColor: Colors.white,
         title: Text(widget.paper == null ? 'Add paper' : 'Edit paper'),
       ),
       body: Form(
@@ -84,6 +87,7 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
           children: [
             const Text('Course code'),
             const SizedBox(height: 8),
+
             TextFormField(
               controller: _courseCtrl,
               decoration: const InputDecoration(
@@ -174,7 +178,17 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: FilledButton(onPressed: _save, child: const Text('Save')),
+              child: FilledButton(
+                onPressed: _save,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0D7D75),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: const Text('Save'),
+              ),
             ),
           ],
         ),
