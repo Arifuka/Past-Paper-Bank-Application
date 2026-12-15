@@ -7,6 +7,7 @@ class PastPaper {
   final String location;
   final bool hasAnswer;
   final bool isFavourite;
+  final String? filePath;
 
   const PastPaper(
     this.id,
@@ -17,6 +18,7 @@ class PastPaper {
     this.location, {
     this.hasAnswer = false,
     this.isFavourite = false,
+    this.filePath,
   });
 
   PastPaper copyWith({
@@ -27,6 +29,8 @@ class PastPaper {
     String? location,
     bool? hasAnswer,
     bool? isFavourite,
+    String? filePath,
+    bool removeFile = false,
   }) => PastPaper(
     id,
     course ?? this.course,
@@ -36,6 +40,7 @@ class PastPaper {
     location ?? this.location,
     hasAnswer: hasAnswer ?? this.hasAnswer,
     isFavourite: isFavourite ?? this.isFavourite,
+    filePath: removeFile ? null : (filePath ?? this.filePath),
   );
 
   Map<String, dynamic> toJson() => {
@@ -47,6 +52,7 @@ class PastPaper {
     'location': location,
     'hasAnswer': hasAnswer,
     'isFavourite': isFavourite,
+    'filePath': filePath,
   };
 
   factory PastPaper.fromJson(Map<String, dynamic> j) => PastPaper(
@@ -58,5 +64,6 @@ class PastPaper {
     j['location'],
     hasAnswer: j['hasAnswer'] ?? false,
     isFavourite: j['isFavourite'] ?? false,
+    filePath: j['filePath'] as String?,
   );
 }

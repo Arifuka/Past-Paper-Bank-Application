@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:campus_buddy_kict/models/past_paper.dart';
 import 'package:campus_buddy_kict/screen/paper_form_screen.dart';
 import 'package:campus_buddy_kict/widget/answer_badge.dart';
+import 'package:campus_buddy_kict/screen/paper_preview_screen.dart';
+import 'package:campus_buddy_kict/widget/paper_file_tile.dart';
 
 /// What the detail screen sends back to the list screen when it closes.
 /// [paper] is the latest version (after edits or a favourite toggle).
@@ -32,6 +34,7 @@ class _PaperDetailScreenState extends State<PaperDetailScreen> {
   static const _star = Color(0xFFF59E0B);
 
   late PastPaper _paper;
+  bool _downloaded = false;
 
   @override
   void initState() {
@@ -51,7 +54,22 @@ class _PaperDetailScreenState extends State<PaperDetailScreen> {
       MaterialPageRoute(builder: (_) => PaperFormScreen(paper: _paper)),
     );
     if (edited == null || !mounted) return;
-    setState(() => _paper = edited);
+    setState(() {
+      if (edited.filePath != _paper.filePath) _downloaded = false;
+      _paper = edited;
+    });
+  }
+
+  void _preview(String path) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PaperPreviewScreen(path: path)),
+    );
+  }
+
+  Future<void> _download(String path) async {
+    final saved = await downloadPaperFile(context, path);
+    if (saved && mounted) setState(() => _downloaded = true);
   }
 
   Future<void> _confirmDelete() async {
@@ -96,6 +114,8 @@ class _PaperDetailScreenState extends State<PaperDetailScreen> {
           children: [
             _buildDetailCard(),
             const SizedBox(height: 16),
+            _buildFileCard(),
+            const SizedBox(height: 16),
             _buildActions(),
           ],
         ),
@@ -129,6 +149,84 @@ class _PaperDetailScreenState extends State<PaperDetailScreen> {
           _buildRow('Paper type', _paper.paperType),
           _buildRow('Kept at / contact', _paper.location),
           _buildRow('Has answer', _paper.hasAnswer ? 'Yes' : 'No'),
+        ],
+      ),
+    );
+  }
+
+    /// "Paper file" card: Preview + Download, or a note when there is no file.
+  Widget _buildFileCard() {
+    final path = _paper.filePath;
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(10),
+    );
+    const buttonPadding = EdgeInsets.symmetric(vertical: 12);
+    const buttonText = TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _dividerColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Paper file',
+            style: TextStyle(
+              color: _textColor,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (path == null)
+            const Text(
+              'No file uploaded yet. Tap Edit to add one.',
+              style: TextStyle(color: _mutedTextColor, fontSize: 14),
+            )
+          else ...[
+            PaperFileTile(path: path),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _preview(path),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFCCFBF1),
+                      foregroundColor: _teal,
+                      padding: buttonPadding,
+                      shape: buttonShape,
+                      textStyle: buttonText,
+                    ),
+                    icon: const Icon(Icons.visibility_outlined, size: 18),
+                    label: const Text('Preview'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _download(path),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _teal,
+                      side: const BorderSide(color: _teal),
+                      padding: buttonPadding,
+                      shape: buttonShape,
+                      textStyle: buttonText,
+                    ),
+                    icon: Icon(
+                      _downloaded ? Icons.check : Icons.download,
+                      size: 18,
+                    ),
+                    label: Text(_downloaded ? 'Downloaded' : 'Download'),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
