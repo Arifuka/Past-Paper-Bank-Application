@@ -58,7 +58,7 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
     final year = int.parse(_yearCtrl.text.trim());
     final location = _locationCtrl.text.trim();
 
-        final paper = widget.paper == null
+    final paper = widget.paper == null
         ? PastPaper(
             DateTime.now().millisecondsSinceEpoch.toString(),
             course,
@@ -82,7 +82,7 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
     Navigator.pop(context, paper);
   }
 
-    /// Opens the phone's file picker and keeps the chosen file.
+  /// Opens the phone's file picker and keeps the chosen file.
   Future<void> _pickFile() async {
     setState(() => _picking = true);
     try {
@@ -112,9 +112,8 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Upload box when there is no file, file card when there is one.
@@ -219,118 +218,121 @@ class _PaperFormScreenState extends State<PaperFormScreen> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            const Text('Course code'),
-            const SizedBox(height: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Course code'),
+              const SizedBox(height: 8),
 
-            TextFormField(
-              controller: _courseCtrl,
-              decoration: const InputDecoration(
-                helperText: 'Format: 4 letters + 4 digits, e.g. CSCI 4311',
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(),
-              ),
-              validator: (v) {
-                final t = v?.trim() ?? '';
-                if (t.isEmpty) return 'Course code is required';
-                if (!RegExp(r'^[A-Z]{4}\s?\d{4}$').hasMatch(t)) {
-                  return 'Format: 4 letters + 4 digits, e.g. CSCI 4311';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            const Text('Year'),
-            const SizedBox(height: 8),
-            TextFormField(
-              controller: _yearCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(),
-              ),
-              validator: (v) {
-                final year = int.tryParse(v?.trim() ?? '');
-                if (year == null || year < 2000 || year > 2026) {
-                  return 'Enter a valid 4-digit year, e.g. 2026';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            const Text('Semester'),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: _semester,
-              decoration: const InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(),
-              ),
-              items: _semesters
-                  .map((s) => DropdownMenuItem(value: s, child: Text(s)))
-                  .toList(),
-              onChanged: (v) => setState(() => _semester = v!),
-            ),
-            const SizedBox(height: 16),
-            const Text('Paper type'),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: _paperType,
-              decoration: const InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(),
-              ),
-              items: _paperTypes
-                  .map((t) => DropdownMenuItem(value: t, child: Text(t)))
-                  .toList(),
-              onChanged: (v) => setState(() => _paperType = v!),
-            ),
-            const SizedBox(height: 16),
-            const Text('Kept at / contact'),
-            const SizedBox(height: 8),
-            TextFormField(
-              controller: _locationCtrl,
-              decoration: const InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(),
-              ),
-              validator: (v) => (v?.trim().isEmpty ?? true)
-                  ? 'Kept at / contact is required'
-                  : null,
-            ),
-            const SizedBox(height: 16), // new
-            const Text('Paper file'), // new
-            const SizedBox(height: 8), // new
-            _buildFileField(),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Has answer'),
-              value: _hasAnswer,
-              onChanged: (v) => setState(() => _hasAnswer = v),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _save,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF0D7D75),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+              TextFormField(
+                controller: _courseCtrl,
+                decoration: const InputDecoration(
+                  helperText: 'Format: 4 letters + 4 digits, e.g. CSCI 4311',
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
                 ),
-                child: const Text('Save'),
+                validator: (v) {
+                  final t = v?.trim() ?? '';
+                  if (t.isEmpty) return 'Course code is required';
+                  if (!RegExp(r'^[A-Z]{4}\s?\d{4}$').hasMatch(t)) {
+                    return 'Format: 4 letters + 4 digits, e.g. CSCI 4311';
+                  }
+                  return null;
+                },
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              const Text('Year'),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _yearCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
+                ),
+                validator: (v) {
+                  final year = int.tryParse(v?.trim() ?? '');
+                  if (year == null || year < 2000 || year > 2026) {
+                    return 'Enter a valid 4-digit year, e.g. 2026';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('Semester'),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                initialValue: _semester,
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
+                ),
+                items: _semesters
+                    .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                    .toList(),
+                onChanged: (v) => setState(() => _semester = v!),
+              ),
+              const SizedBox(height: 16),
+              const Text('Paper type'),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                initialValue: _paperType,
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
+                ),
+                items: _paperTypes
+                    .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                    .toList(),
+                onChanged: (v) => setState(() => _paperType = v!),
+              ),
+              const SizedBox(height: 16),
+              const Text('Kept at / contact'),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _locationCtrl,
+                decoration: const InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(),
+                ),
+                validator: (v) => (v?.trim().isEmpty ?? true)
+                    ? 'Kept at / contact is required'
+                    : null,
+              ),
+              const SizedBox(height: 16), // new
+              const Text('Paper file'), // new
+              const SizedBox(height: 8), // new
+              _buildFileField(),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Has answer'),
+                value: _hasAnswer,
+                onChanged: (v) => setState(() => _hasAnswer = v),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _save,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF0D7D75),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text('Save'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
