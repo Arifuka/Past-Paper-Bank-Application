@@ -1,95 +1,72 @@
 # PaperBank KICT
 
-PaperBank KICT is a Flutter mobile application for organising past examination papers used by KICT students. The project follows Topic 18: Past Paper Bank.
-
-The app provides a Papers section and an About section. Paper entries include course code, year, semester, paper type, location or contact, answer availability and favourite status.
+PaperBank KICT is a Flutter mobile app for KICT students to organise and find past examination papers. It was developed for Mobile Development Section 2
 
 ## Features
+| Feature | Status |
+|---|---|
+| Browse past papers by course and year | Implemented |
+| Search papers | Implemented |
+| Filter by course, year, and paper type together | Implemented |
+| Add and edit paper details with form validation | Implemented |
+| View paper details and answer availability | Implemented |
+| Delete a paper with confirmation | Implemented |
+| Save and load paper records on the device | Implemented with `shared_preferences` |
+| Attach, preview, and download a paper file | Implemented for PDF and image files |
+| About screen and bottom navigation | Implemented |
+| Helpful empty states for an empty list and no matches | Implemented |
 
-- Bottom navigation between Papers and About
-- About screen with app and developer information
-- Empty-state screen for empty or unmatched paper lists
-- Add, edit, delete and favourite paper data support through the shared project model
-- Local saving and loading of paper records with `shared_preferences`
-- Course, year and paper-type filtering as implemented by the team list screen
-
-## Team
-
-| Name | Matric number | Responsibility |
+### Extension checklist
+| Extension | Requirement | Status |
 |---|---|---|
-| Farhana Huda Binti Farid | 2315264 | List screen, search, course/year filters, paper type filter and sorting |
-| Farah Syamimi Binti Kharduddin | 2316530 | Past paper model, sample papers, add/edit form and validation |
-| Nur Naqiyyah Murshidah Binti Ahmad Wudan Nadzran | 2310030 | Detail screen, delete confirmation, answer badge and favourites |
-| Nur Dayana Binti Ramlan | 2314096 | Bottom navigation, About screen, local storage, empty state and README |
+| E1 | Favourite/pin papers and filter to favourites only | Partially implemented: favourite toggle is available; favourites-only filtering remains to be verified/finished |
+| E2 | Sort by course name or newest | Implemented |
+| E7 | Friendly empty state when there are no papers or no search/filter matches | Implemented, including clear-filters/add-paper actions |
 
-## PastPaper model
+## Team contributions
+| Team member | Matric number | Contribution |
+|---|---:|---|
+| Farhana Huda Binti Farid | 2315264 | Papers list, search, course/year/type filters, sorting |
+| Farah Syamimi Binti Kharduddin | 2316530 | `PastPaper` model, sample papers, add/edit form, validation |
+| Nur Naqiyyah Murshidah Binti Ahmad Wudan Nadzran | 2310030 | Paper detail screen, delete confirmation, answer badge, favourites |
+| Nur Dayana Binti Ramlan | 2314096 | Bottom navigation, About screen, local persistence, E7 empty state, README |
 
-Each paper is represented by:
+## Paper data
+Each paper record contains an ID, course code, year, semester, paper type, location/contact, answer availability, favourite status, and an optional local file path.
 
-- `id`
-- `course`
-- `year`
-- `semester`
-- `paperType`
-- `location`
-- `hasAnswer`
-- `isFavourite`
+Paper records are stored as JSON using `shared_preferences`. Attached PDF/image files are copied into the app's local documents directory; the app stores their paths with the corresponding paper record. This is local storage and does not synchronise records or files across devices.
 
-## Storage
+## Requirements
+- Flutter SDK installed and available on `PATH`
+- An Android emulator/device or another Flutter-supported device
 
-The `PaperStorage` service saves the complete paper list as JSON in `shared_preferences` under the `past_papers` key.
-
-`load()` returns the stored papers. `save()` writes the complete list whenever it changes. The service also restores the five Farah-provided sample papers when no saved paper list exists.
-
-Shared preferences stores data locally on the device. It does not upload files or synchronise records between devices.
-
-## Empty state
-
-The reusable `EmptyState` widget shows the icon, title, message and optional action button. It is used for:
-
-- No papers available
-- No papers matching search or filters
-
-The Clear filters button should be connected to the list screen's filter-reset function.
-
-## Technologies
-
-- Flutter
-- Dart
-- `shared_preferences`
-- `flutter_test`
-
-## Getting started
-
-Requirements:
-
-- Flutter SDK
-- Dart SDK
-- Android Studio or VS Code
-
-Install dependencies:
+## Run the app
+Open a terminal in the project root (the folder containing `pubspec.yaml`) and run:
 
 ```bash
 flutter pub get
-```
-
-Run the app:
-
-```bash
 flutter run
 ```
 
-Analyse and test:
+To see available devices and choose one:
+
+```bash
+flutter devices
+flutter run -d <device-id>
+```
+
+Replace `<device-id>` with the ID printed by `flutter devices`.
+
+## Analyze and test
+Run these commands from the project root:
 
 ```bash
 flutter analyze
 flutter test
 ```
 
-## Testing persistence
-
-1. Start the app.
-2. Add or edit a paper.
-3. Fully stop the app.
-4. Run the app again.
-5. Confirm that the changed paper remains.
+## Persistence smoke test
+1. Run the app and add or edit a paper.
+2. Stop the app completely.
+3. Run it again with `flutter run`.
+4. Confirm the paper record and its saved details are still present.
