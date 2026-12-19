@@ -36,7 +36,7 @@ flutter test
 ```
 
 ## Demo videos (unlisted — total ~15 min)
-Link: https://youtu.be/Kp9dO1O347s 
+Link: https://youtu.be/EokyEXTnyNQ
 | Member | Demonstrates | 
 |---|---|---|
 | Farhana Huda | papers list, search, course / year / type filters (twist), sorting (E2) |
