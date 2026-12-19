@@ -44,6 +44,9 @@ Link: https://youtu.be/EokyEXTnyNQ
 | Nur Naqiyyah Murshidah | detail screen, delete with confirm, answer badge, favourites (E1) |
 | Nur Dayana | bottom navigation, About screen, restart test, empty states (E7) |
 
+## AI declaration
+Link: https://drive.google.com/drive/folders/13hv3OJ63P0mBLCwgoRdgQz3iJCI2ys58?usp=sharing
+
 ## Features checklist
 Core spec:
 - [x] 1. Four screens — list, detail, add/edit form, About
